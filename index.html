@@ -1,0 +1,3590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BINGEBOX - Anime Watchlist</title>
+
+<style>
+
+/* =====================================================
+   BINGEBOX - BLUE BLACK ANIME THEME
+   ===================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #fff;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at 10% 10%, rgba(0,140,255,.18), transparent 25%),
+        radial-gradient(circle at 90% 15%, rgba(0,80,255,.16), transparent 25%),
+        radial-gradient(circle at 50% 100%, rgba(0,200,255,.08), transparent 30%),
+        linear-gradient(135deg, #02050a, #06111f, #02050a);
+
+    background-attachment: fixed;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =====================================================
+   DECORATION
+   ===================================================== */
+
+body::before {
+    content: "✦   ✧   ⚡   ✦   ✧   ⚡   ✦";
+
+    position: fixed;
+    top: 85px;
+    left: 0;
+    width: 100%;
+
+    text-align: center;
+
+    color: #00aaff;
+    font-size: 20px;
+    letter-spacing: 15px;
+
+    opacity: .08;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* =====================================================
+   LOGIN
+   ===================================================== */
+
+#loginPage {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 20% 20%, rgba(0,150,255,.20), transparent 28%),
+        radial-gradient(circle at 80% 25%, rgba(0,70,255,.20), transparent 28%),
+        linear-gradient(135deg, #010307, #061426, #010307);
+}
+
+#loginPage::before {
+    content: "⚡ ✦ ⚡ ✧ ⚡ ✦ ⚡";
+
+    position: absolute;
+    top: 8%;
+    width: 100%;
+
+    text-align: center;
+
+    font-size: 35px;
+    opacity: .14;
+    letter-spacing: 18px;
+}
+
+#loginPage::after {
+    content: "✧ ✦ ⚡ ✦ ✧ ⚡ ✦";
+
+    position: absolute;
+    bottom: 8%;
+    width: 100%;
+
+    text-align: center;
+
+    font-size: 30px;
+    opacity: .12;
+    letter-spacing: 20px;
+}
+
+.login-box {
+    width: 420px;
+    max-width: 92%;
+
+    padding: 40px;
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(145deg, rgba(7,25,45,.98), rgba(2,7,14,.98));
+
+    border: 1px solid rgba(0,170,255,.40);
+
+    box-shadow:
+        0 0 35px rgba(0,140,255,.18),
+        0 30px 80px rgba(0,0,0,.8);
+
+    position: relative;
+    z-index: 2;
+}
+
+.login-box::before {
+    content: "⚡";
+
+    position: absolute;
+    right: 20px;
+    top: 15px;
+
+    font-size: 25px;
+    color: #00b7ff;
+}
+
+.logo {
+    text-align: center;
+
+    font-size: 40px;
+    font-weight: 900;
+
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+
+    text-shadow: 0 0 15px rgba(0,170,255,.55);
+}
+
+.logo span,
+.header-logo span {
+    color: #00aaff;
+}
+
+.subtitle {
+    text-align: center;
+    color: #9db4c9;
+
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.input-group {
+    margin-bottom: 17px;
+}
+
+.input-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #c9dced;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+
+    width: 100%;
+
+    padding: 13px;
+
+    background: rgba(2,8,16,.98);
+
+    color: white;
+
+    border: 1px solid #203b55;
+
+    border-radius: 10px;
+
+    outline: none;
+
+    transition: .25s;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+
+    border-color: #00aaff;
+
+    box-shadow: 0 0 15px rgba(0,170,255,.20);
+}
+
+.primary-btn {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+    border-radius: 10px;
+
+    color: white;
+
+    font-weight: 800;
+
+    background: linear-gradient(90deg, #0077ff, #00b7ff);
+
+    box-shadow: 0 6px 20px rgba(0,130,255,.25);
+
+    transition: .25s;
+}
+
+.primary-btn:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 10px 30px rgba(0,150,255,.40);
+}
+
+.small-note {
+
+    color: #657b8f;
+
+    font-size: 12px;
+
+    margin-top: 16px;
+
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* =====================================================
+   APP
+   ===================================================== */
+
+#app {
+    display: none;
+}
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+header {
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(2,8,16,.98),
+            rgba(5,20,35,.98),
+            rgba(2,8,16,.98)
+        );
+
+    border-bottom: 1px solid rgba(0,170,255,.28);
+
+    padding: 17px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 100;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow: 0 5px 30px rgba(0,0,0,.5);
+}
+
+.header-logo {
+
+    font-size: 30px;
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    text-shadow: 0 0 15px rgba(0,160,255,.45);
+}
+
+.user-area {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-name {
+    color: #a9bed0;
+}
+
+.user-name strong {
+    color: #00b7ff;
+}
+
+.logout-btn {
+
+    background: rgba(0,150,255,.04);
+
+    color: #9db3c7;
+
+    border: 1px solid #29445a;
+
+    padding: 8px 13px;
+
+    border-radius: 8px;
+
+    transition: .2s;
+}
+
+.logout-btn:hover {
+
+    color: white;
+
+    border-color: #00aaff;
+
+    background: rgba(0,170,255,.10);
+}
+
+/* =====================================================
+   CONTAINER
+   ===================================================== */
+
+.container {
+
+    width: min(1400px, 94%);
+
+    margin: auto;
+
+    padding: 28px 0;
+}
+
+/* =====================================================
+   STATS
+   ===================================================== */
+
+.stats {
+
+    display: grid;
+
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.stat-card {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(6,27,48,.96),
+            rgba(3,10,18,.96)
+        );
+
+    border: 1px solid rgba(0,160,255,.20);
+
+    border-radius: 16px;
+
+    padding: 20px;
+
+    box-shadow: 0 12px 35px rgba(0,0,0,.35);
+
+    transition: .25s;
+}
+
+.stat-card:hover {
+
+    transform: translateY(-3px);
+
+    border-color: rgba(0,180,255,.50);
+
+    box-shadow: 0 12px 30px rgba(0,130,255,.12);
+}
+
+.stat-card h4 {
+
+    color: #71899d;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 9px;
+}
+
+.stat-number {
+
+    font-size: 30px;
+
+    font-weight: 900;
+
+    background: linear-gradient(90deg, #00aaff, #5c8dff);
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.streak {
+
+    background: linear-gradient(90deg, #00d4ff, #4d8dff);
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* =====================================================
+   SECTION
+   ===================================================== */
+
+.section {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(5,22,39,.97),
+            rgba(2,8,15,.97)
+        );
+
+    border: 1px solid rgba(0,150,255,.18);
+
+    border-radius: 18px;
+
+    padding: 23px;
+
+    margin-bottom: 25px;
+
+    box-shadow: 0 15px 45px rgba(0,0,0,.35);
+}
+
+.section-title {
+
+    font-size: 21px;
+
+    font-weight: 800;
+
+    margin-bottom: 18px;
+
+    color: #e8f6ff;
+}
+
+/* =====================================================
+   REMINDER
+   ===================================================== */
+
+.reminder {
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,120,255,.12),
+            rgba(0,210,255,.08)
+        );
+
+    border: 1px solid rgba(0,170,255,.30);
+
+    padding: 18px;
+
+    border-radius: 13px;
+
+    margin-bottom: 25px;
+
+    display: none;
+
+    box-shadow: 0 8px 25px rgba(0,120,255,.08);
+}
+
+.reminder strong {
+    color: #00b7ff;
+    font-size: 14px;
+}
+
+/* =====================================================
+   SEARCH
+   ===================================================== */
+
+.watchlist-search {
+
+    position: relative;
+
+    margin-bottom: 22px;
+}
+
+.watchlist-search input {
+
+    width: 100%;
+
+    padding: 16px 50px 16px 20px;
+
+    background: rgba(1,6,12,.98);
+
+    color: white;
+
+    border: 1px solid #24425c;
+
+    border-radius: 12px;
+
+    outline: none;
+
+    transition: .25s;
+}
+
+.watchlist-search input:focus {
+
+    border-color: #00aaff;
+
+    box-shadow: 0 0 18px rgba(0,160,255,.16);
+}
+
+.search-icon {
+
+    position: absolute;
+
+    right: 18px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #00b7ff;
+
+    pointer-events: none;
+}
+
+.search-message {
+
+    display: none;
+
+    margin-top: 10px;
+
+    padding: 10px 13px;
+
+    background: rgba(0,160,255,.08);
+
+    border: 1px solid rgba(0,160,255,.20);
+
+    border-radius: 8px;
+
+    color: #9bb0c2;
+
+    font-size: 13px;
+}
+
+/* =====================================================
+   CATEGORIES
+   ===================================================== */
+
+.categories {
+
+    display: grid;
+
+    grid-template-columns: repeat(7, 1fr);
+
+    gap: 12px;
+}
+
+.category {
+
+    background:
+        linear-gradient(
+            145deg,
+            #08203a,
+            #050d17
+        );
+
+    border: 1px solid #24435c;
+
+    padding: 18px 10px;
+
+    border-radius: 13px;
+
+    text-align: center;
+
+    transition: .25s;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.category::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 70px;
+    height: 70px;
+
+    border-radius: 50%;
+
+    background: rgba(0,170,255,.08);
+
+    right: -30px;
+    top: -30px;
+}
+
+.category:hover {
+
+    transform: translateY(-4px);
+
+    border-color: #00aaff;
+
+    box-shadow: 0 8px 25px rgba(0,140,255,.14);
+}
+
+.category.active {
+
+    background: linear-gradient(135deg, #006eff, #00b7ff);
+
+    border-color: #4dccff;
+
+    box-shadow: 0 8px 28px rgba(0,130,255,.30);
+}
+
+.category-icon {
+
+    font-size: 30px;
+
+    margin-bottom: 8px;
+}
+
+.category-name {
+
+    font-weight: 800;
+
+    font-size: 13px;
+}
+
+/* =====================================================
+   FORM
+   ===================================================== */
+
+.form-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.form-buttons {
+
+    display: flex;
+
+    gap: 10px;
+}
+
+.form-buttons button {
+
+    width: auto;
+
+    padding: 12px 25px;
+}
+
+.secondary-btn {
+
+    background: #102231;
+
+    color: white;
+
+    border: 1px solid #2c4b62;
+
+    border-radius: 9px;
+
+    padding: 12px 20px;
+
+    transition: .2s;
+}
+
+.secondary-btn:hover {
+
+    background: #173247;
+
+    border-color: #00aaff;
+}
+
+/* =====================================================
+   WATCHLIST
+   ===================================================== */
+
+.watchlist {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 18px;
+}
+
+.movie-card {
+
+    background:
+        linear-gradient(
+            145deg,
+            #071c31,
+            #030b14
+        );
+
+    border: 1px solid #24425a;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    transition: .3s;
+
+    position: relative;
+}
+
+.movie-card::before {
+
+    content: "✦";
+
+    position: absolute;
+
+    right: 14px;
+    top: 10px;
+
+    color: #00b7ff;
+
+    opacity: .65;
+
+    font-size: 18px;
+}
+
+.movie-card:hover {
+
+    transform: translateY(-5px);
+
+    border-color: #00aaff;
+
+    box-shadow: 0 15px 35px rgba(0,130,255,.14);
+}
+
+.movie-card.search-highlight {
+
+    border-color: #00b7ff;
+
+    box-shadow:
+        0 0 0 3px rgba(0,170,255,.22),
+        0 0 30px rgba(0,140,255,.25);
+
+    transform: scale(1.02);
+}
+
+.card-top {
+
+    padding: 20px;
+}
+
+.movie-title {
+
+    font-size: 21px;
+
+    font-weight: 900;
+
+    margin-bottom: 9px;
+
+    padding-right: 25px;
+
+    color: #fff;
+}
+
+.meta {
+
+    color: #91a7b9;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+.badges {
+
+    display: flex;
+
+    gap: 6px;
+
+    flex-wrap: wrap;
+
+    margin: 11px 0;
+}
+
+.badge {
+
+    background: rgba(255,255,255,.05);
+
+    color: #c8d6e0;
+
+    padding: 5px 9px;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+
+    border: 1px solid rgba(0,160,255,.10);
+}
+
+.status {
+    color: #00b7ff;
+}
+
+.priority {
+    color: #65b8ff;
+}
+
+/* =====================================================
+   RATING IN WATCHLIST
+   ===================================================== */
+
+.rating-box {
+
+    margin-top: 15px;
+
+    padding: 13px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(0,120,255,.09),
+            rgba(0,30,60,.25)
+        );
+
+    border: 1px solid rgba(0,160,255,.18);
+
+    border-radius: 11px;
+}
+
+.rating-title {
+
+    color: #8ea7ba;
+
+    font-size: 12px;
+
+    margin-bottom: 8px;
+}
+
+.rating-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.rating-select {
+
+    flex: 1;
+
+    padding: 9px;
+
+    background: #020910;
+
+    color: white;
+
+    border: 1px solid #29465d;
+
+    border-radius: 7px;
+
+    outline: none;
+}
+
+.rating-select:focus {
+
+    border-color: #00aaff;
+
+    box-shadow: 0 0 10px rgba(0,160,255,.15);
+}
+
+.rating-display {
+
+    font-size: 23px;
+
+    min-width: 30px;
+
+    text-align: center;
+}
+
+.save-rating-btn {
+
+    border: none;
+
+    padding: 9px 12px;
+
+    border-radius: 7px;
+
+    color: white;
+
+    font-weight: 700;
+
+    background:
+        linear-gradient(
+            90deg,
+            #006eff,
+            #00aaff
+        );
+}
+
+.save-rating-btn:hover {
+
+    box-shadow: 0 0 15px rgba(0,150,255,.30);
+}
+
+/* =====================================================
+   EPISODE MANUAL INPUT
+   ===================================================== */
+
+.episode-manual {
+
+    margin-top: 14px;
+
+    padding: 12px;
+
+    background: rgba(0,130,255,.05);
+
+    border: 1px solid rgba(0,150,255,.15);
+
+    border-radius: 10px;
+}
+
+.episode-manual label {
+
+    display: block;
+
+    color: #8da7ba;
+
+    font-size: 12px;
+
+    margin-bottom: 7px;
+}
+
+.episode-input-row {
+
+    display: flex;
+
+    gap: 7px;
+}
+
+.episode-input {
+
+    width: 100%;
+
+    padding: 9px;
+
+    background: #020910;
+
+    border: 1px solid #29465d;
+
+    color: white;
+
+    border-radius: 7px;
+
+    outline: none;
+}
+
+.episode-input:focus {
+
+    border-color: #00aaff;
+
+    box-shadow: 0 0 10px rgba(0,160,255,.15);
+}
+
+.save-episode-btn {
+
+    border: none;
+
+    padding: 9px 12px;
+
+    border-radius: 7px;
+
+    color: white;
+
+    font-weight: 700;
+
+    background: linear-gradient(90deg, #006eff, #00aaff);
+}
+
+.save-episode-btn:hover {
+
+    box-shadow: 0 0 15px rgba(0,150,255,.30);
+}
+
+/* =====================================================
+   PROGRESS
+   ===================================================== */
+
+.progress-container {
+
+    margin-top: 13px;
+}
+
+.progress-text {
+
+    font-size: 13px;
+
+    color: #8ea6b8;
+
+    margin-bottom: 7px;
+}
+
+.progress-bar {
+
+    height: 8px;
+
+    background: #122333;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.progress {
+
+    height: 100%;
+
+    background: linear-gradient(90deg, #006eff, #00c6ff);
+
+    border-radius: 20px;
+
+    box-shadow: 0 0 10px rgba(0,160,255,.45);
+}
+
+/* =====================================================
+   CARD BUTTONS
+   ===================================================== */
+
+.card-actions {
+
+    display: flex;
+
+    gap: 7px;
+
+    padding: 14px 18px;
+
+    border-top: 1px solid #152b3c;
+
+    background: rgba(0,0,0,.20);
+}
+
+.card-actions button {
+
+    flex: 1;
+
+    padding: 9px;
+
+    border-radius: 7px;
+
+    border: none;
+
+    transition: .2s;
+}
+
+.edit-btn {
+
+    background: #102a40;
+
+    color: white;
+}
+
+.edit-btn:hover {
+    background: #17405d;
+}
+
+.delete-btn {
+
+    background: #321824;
+
+    color: #ff8da8;
+}
+
+.delete-btn:hover {
+    background: #4d1c2c;
+}
+
+/* =====================================================
+   HISTORY
+   ===================================================== */
+
+.history-item {
+
+    padding: 14px;
+
+    border-bottom: 1px solid #152a3b;
+
+    color: #8da3b5;
+
+    font-size: 13px;
+
+    transition: .2s;
+}
+
+.history-item:hover {
+
+    background: rgba(0,150,255,.04);
+}
+
+.history-item strong {
+    color: #dceaf3;
+}
+
+/* =====================================================
+   EMPTY
+   ===================================================== */
+
+.empty {
+
+    text-align: center;
+
+    color: #566c7c;
+
+    padding: 45px;
+
+    font-size: 14px;
+}
+
+/* =====================================================
+   SCROLLBAR
+   ===================================================== */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #02060a;
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: linear-gradient(#008cff, #004dff);
+
+    border-radius: 10px;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media(max-width:1100px) {
+
+    .stats {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .categories {
+        grid-template-columns: repeat(4,1fr);
+    }
+
+    .watchlist {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:650px) {
+
+    header {
+        padding: 15px;
+    }
+
+    .header-logo {
+        font-size: 23px;
+    }
+
+    .container {
+        padding: 18px 0;
+    }
+
+    .stats,
+    .categories,
+    .watchlist,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .user-name {
+        display: none;
+    }
+
+    .section {
+        padding: 17px;
+    }
+
+    .login-box {
+        padding: 30px 22px;
+    }
+
+    .episode-input-row,
+    .rating-row {
+        flex-direction: column;
+    }
+
+    .rating-select,
+    .save-rating-btn {
+        width: 100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     LOGIN
+     ===================================================== -->
+
+<div id="loginPage">
+
+    <div class="login-box">
+
+        <div class="logo">
+            BINGE<span>BOX</span> ⚡
+        </div>
+
+        <div class="subtitle">
+            Your Anime Watchlist Universe ✨
+        </div>
+
+        <div class="input-group">
+
+            <label>Username</label>
+
+            <input
+                id="loginUsername"
+                type="text"
+                placeholder="Enter username"
+            >
+
+        </div>
+
+        <div class="input-group">
+
+            <label>Password</label>
+
+            <input
+                id="loginPassword"
+                type="password"
+                placeholder="Enter password"
+            >
+
+        </div>
+
+        <button
+            class="primary-btn"
+            onclick="login()"
+        >
+            Enter BINGEBOX ⚡
+        </button>
+
+        <div class="small-note">
+
+            Your first login creates your
+            local BINGEBOX account.
+
+            <br><br>
+
+            Your watchlist is stored in this browser.
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     APP
+     ===================================================== -->
+
+<div id="app">
+
+<header>
+
+    <div class="header-logo">
+        BINGE<span>BOX</span> ⚡
+    </div>
+
+    <div class="user-area">
+
+        <span class="user-name">
+            Hi,
+            <strong id="displayUsername"></strong>
+            ✨
+        </span>
+
+        <button
+            class="logout-btn"
+            onclick="logout()"
+        >
+            Logout
+        </button>
+
+    </div>
+
+</header>
+
+
+<div class="container">
+
+<!-- =====================================================
+     STATS
+     ===================================================== -->
+
+<div class="stats">
+
+    <div class="stat-card">
+        <h4>📚 TOTAL TITLES</h4>
+        <div class="stat-number" id="totalTitles">0</div>
+    </div>
+
+    <div class="stat-card">
+        <h4>👀 WATCHING</h4>
+        <div class="stat-number" id="watchingCount">0</div>
+    </div>
+
+    <div class="stat-card">
+        <h4>✨ COMPLETED</h4>
+        <div class="stat-number" id="completedCount">0</div>
+    </div>
+
+    <div class="stat-card">
+        <h4>🎬 EPISODES WATCHED</h4>
+        <div class="stat-number" id="episodesWatched">0</div>
+    </div>
+
+    <div class="stat-card">
+        <h4>🔥 WATCH STREAK</h4>
+        <div class="stat-number streak" id="watchStreak">
+            0 days
+        </div>
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     REMINDER
+     ===================================================== -->
+
+<div class="reminder" id="reminderBox">
+
+    <strong id="reminderText"></strong>
+
+</div>
+
+
+<!-- =====================================================
+     CATEGORY + SEARCH
+     ===================================================== -->
+
+<div class="section">
+
+    <div class="section-title">
+        ⚡ Choose Your World
+    </div>
+
+    <div class="watchlist-search">
+
+        <input
+            id="watchlistSearch"
+            type="text"
+            placeholder="🔎 Search your BINGEBOX watchlist..."
+            autocomplete="off"
+        >
+
+        <span class="search-icon">
+            🔍
+        </span>
+
+        <div
+            id="searchMessage"
+            class="search-message"
+        ></div>
+
+    </div>
+
+    <div class="categories">
+
+        <div
+            class="category active"
+            onclick="selectCategory('All',this)"
+        >
+            <div class="category-icon">⚡</div>
+            <div class="category-name">All</div>
+        </div>
+
+        <div
+            class="category"
+            onclick="selectCategory('Movie',this)"
+        >
+            <div class="category-icon">🎬</div>
+            <div class="category-name">Movies</div>
+        </div>
+
+        <div
+            class="category"
+            onclick="selectCategory('Web Series',this)"
+        >
+            <div class="category-icon">📺</div>
+            <div class="category-name">Web Series</div>
+        </div>
+
+        <div
+            class="category"
+            onclick="selectCategory('Drama',this)"
+        >
+            <div class="category-icon">🎭</div>
+            <div class="category-name">Dramas</div>
+        </div>
+
+        <div
+            class="category"
+            onclick="selectCategory('Anime',this)"
+        >
+            <div class="category-icon">⛩️</div>
+            <div class="category-name">Anime</div>
+        </div>
+
+        <div
+            class="category"
+            onclick="selectCategory('Short Drama',this)"
+        >
+            <div class="category-icon">💫</div>
+            <div class="category-name">Short Dramas</div>
+        </div>
+
+        <div
+            class="category"
+            onclick="selectCategory('Cartoon',this)"
+        >
+            <div class="category-icon">🧸</div>
+            <div class="category-name">Cartoons</div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     ADD WATCHLIST
+     ===================================================== -->
+
+<div class="section">
+
+    <div class="section-title">
+        ✨ Add To Watchlist
+    </div>
+
+    <form id="watchForm">
+
+        <input
+            type="hidden"
+            id="editId"
+        >
+
+        <div class="form-grid">
+
+            <div class="input-group">
+
+                <label>Title *</label>
+
+                <input
+                    id="title"
+                    required
+                    placeholder="Enter movie / anime / series"
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Category *</label>
+
+                <select id="type">
+
+                    <option>Movie</option>
+                    <option>Web Series</option>
+                    <option>Drama</option>
+                    <option>Anime</option>
+                    <option>Short Drama</option>
+                    <option>Cartoon</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Language *</label>
+
+                <select id="language">
+
+                    <option value="">
+                        Choose language
+                    </option>
+
+                    <option>English</option>
+                    <option>Hindi</option>
+                    <option>Kannada</option>
+                    <option>Tamil</option>
+                    <option>Telugu</option>
+                    <option>Malayalam</option>
+                    <option>Bengali</option>
+                    <option>Marathi</option>
+                    <option>Korean</option>
+                    <option>Japanese</option>
+                    <option>Chinese</option>
+                    <option>Spanish</option>
+                    <option>French</option>
+                    <option>Other</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Custom Language</label>
+
+                <input
+                    id="customLanguage"
+                    placeholder="If Other"
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Genre *</label>
+
+                <select id="genre">
+
+                    <option value="">
+                        Choose genre
+                    </option>
+
+                    <option>Action</option>
+                    <option>Adventure</option>
+                    <option>Animation</option>
+                    <option>Comedy</option>
+                    <option>Crime</option>
+                    <option>Drama</option>
+                    <option>Fantasy</option>
+                    <option>Horror</option>
+                    <option>Mystery</option>
+                    <option>Romance</option>
+                    <option>Science Fiction</option>
+                    <option>Thriller</option>
+                    <option>Family</option>
+                    <option>Musical</option>
+                    <option>Historical</option>
+                    <option>Sports</option>
+                    <option>Other</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Custom Genre</label>
+
+                <input
+                    id="customGenre"
+                    placeholder="If Other"
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Total Episodes</label>
+
+                <input
+                    id="totalEpisodes"
+                    type="number"
+                    min="1"
+                    placeholder="Not needed for movies"
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Episodes Completed</label>
+
+                <input
+                    id="watchedEpisodes"
+                    type="number"
+                    min="0"
+                    value="0"
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Status *</label>
+
+                <select id="status">
+
+                    <option>Want to Watch</option>
+                    <option>Watching</option>
+                    <option>Completed</option>
+                    <option>On Hold</option>
+                    <option>Dropped</option>
+                    <option>Rewatching</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Watch Priority</label>
+
+                <select id="priority">
+
+                    <option value="1">
+                        1 - Lowest
+                    </option>
+
+                    <option value="2">
+                        2 - Low
+                    </option>
+
+                    <option value="3" selected>
+                        3 - Medium
+                    </option>
+
+                    <option value="4">
+                        4 - High
+                    </option>
+
+                    <option value="5">
+                        5 - Highest
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Last Watched</label>
+
+                <input
+                    id="lastWatched"
+                    type="date"
+                >
+
+            </div>
+
+
+            <div class="input-group full">
+
+                <label>Notes</label>
+
+                <textarea
+                    id="notes"
+                    rows="3"
+                    placeholder="Write your anime thoughts... ⚡"
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-buttons full">
+
+                <button
+                    class="primary-btn"
+                    type="submit"
+                >
+                    ⚡ Save To BINGEBOX
+                </button>
+
+                <button
+                    class="secondary-btn"
+                    type="button"
+                    onclick="resetForm()"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<!-- =====================================================
+     WATCHLIST
+     ===================================================== -->
+
+<div
+    class="section"
+    id="watchlistSection"
+>
+
+    <div class="section-title">
+        🎬 My Watchlist
+        <span style="
+            color:#00aaff;
+            font-size:13px;
+            font-weight:600;
+        ">
+            — Highest Priority → Lowest Priority
+        </span>
+    </div>
+
+    <div
+        id="watchlist"
+        class="watchlist"
+    ></div>
+
+</div>
+
+
+<!-- =====================================================
+     HISTORY
+     ===================================================== -->
+
+<div class="section">
+
+    <div class="section-title">
+        🕒 Watch History
+    </div>
+
+    <div id="history"></div>
+
+</div>
+
+</div>
+</div>
+
+
+<script>
+
+/* =====================================================
+   DATA
+   ===================================================== */
+
+let username = "";
+let watchlist = [];
+let history = [];
+let selectedCategory = "All";
+
+const reminderMessages = [
+
+    "⚡ Your next episode is waiting for you...",
+    "🍿 One more episode? Your watchlist is calling you!",
+    "😏 You said 'I'll watch it later'... remember?",
+    "🎬 That cliffhanger is still waiting for you!",
+    "✨ Come on, just one episode...",
+    "🥺 Your unfinished series misses you!",
+    "🔥 Your watch streak wants to survive!",
+    "💙 Your watchlist deserves some love today.",
+    "⚡ That unfinished series isn't going to finish itself!"
+
+];
+
+
+/* =====================================================
+   LOGIN
+   ===================================================== */
+
+function login() {
+
+    const inputUsername =
+        document.getElementById("loginUsername").value.trim();
+
+    const inputPassword =
+        document.getElementById("loginPassword").value;
+
+    if (!inputUsername || !inputPassword) {
+
+        alert("Please enter both username and password.");
+
+        return;
+    }
+
+    const savedAccount =
+        JSON.parse(
+            localStorage.getItem("bingeboxAccount")
+        );
+
+    if (!savedAccount) {
+
+        localStorage.setItem(
+            "bingeboxAccount",
+            JSON.stringify({
+                username: inputUsername,
+                password: inputPassword
+            })
+        );
+
+        username = inputUsername;
+
+        localStorage.setItem(
+            "bingeboxLoggedIn",
+            "true"
+        );
+
+        loadUserData();
+        showApp();
+
+        alert("⚡ Welcome to BINGEBOX!");
+
+    } else {
+
+        if (
+            inputUsername === savedAccount.username &&
+            inputPassword === savedAccount.password
+        ) {
+
+            username = inputUsername;
+
+            localStorage.setItem(
+                "bingeboxLoggedIn",
+                "true"
+            );
+
+            loadUserData();
+            showApp();
+
+        } else {
+
+            alert("Incorrect username or password.");
+
+        }
+
+    }
+
+}
+
+
+/* =====================================================
+   SHOW APP
+   ===================================================== */
+
+function showApp() {
+
+    document.getElementById("loginPage").style.display = "none";
+
+    document.getElementById("app").style.display = "block";
+
+    document.getElementById("displayUsername").textContent =
+        username;
+
+    renderAll();
+
+}
+
+
+/* =====================================================
+   LOGOUT
+   ===================================================== */
+
+function logout() {
+
+    localStorage.removeItem("bingeboxLoggedIn");
+
+    location.reload();
+
+}
+
+
+/* =====================================================
+   STORAGE
+   ===================================================== */
+
+function userKey(name) {
+
+    return "bingeboxData_" + name;
+
+}
+
+
+function loadUserData() {
+
+    const saved =
+        JSON.parse(
+            localStorage.getItem(
+                userKey(username)
+            )
+        );
+
+    if (saved) {
+
+        watchlist =
+            saved.watchlist || [];
+
+        history =
+            saved.history || [];
+
+    } else {
+
+        watchlist = [];
+        history = [];
+
+    }
+
+}
+
+
+function saveUserData() {
+
+    localStorage.setItem(
+
+        userKey(username),
+
+        JSON.stringify({
+
+            watchlist,
+            history
+
+        })
+
+    );
+
+}
+
+
+/* =====================================================
+   FORM SUBMIT
+   ===================================================== */
+
+document
+.getElementById("watchForm")
+.addEventListener(
+    "submit",
+    function(e) {
+
+        e.preventDefault();
+
+        const title =
+            document.getElementById("title").value.trim();
+
+        const type =
+            document.getElementById("type").value;
+
+        let language =
+            document.getElementById("language").value;
+
+        let genre =
+            document.getElementById("genre").value;
+
+
+        if (language === "Other") {
+
+            language =
+                document
+                .getElementById("customLanguage")
+                .value.trim()
+                || "Other";
+
+        }
+
+
+        if (genre === "Other") {
+
+            genre =
+                document
+                .getElementById("customGenre")
+                .value.trim()
+                || "Other";
+
+        }
+
+
+        let totalEpisodes =
+            parseInt(
+                document
+                .getElementById("totalEpisodes")
+                .value
+            ) || 0;
+
+
+        let watchedEpisodes =
+            parseInt(
+                document
+                .getElementById("watchedEpisodes")
+                .value
+            ) || 0;
+
+
+        if (type === "Movie") {
+
+            totalEpisodes = 0;
+            watchedEpisodes = 0;
+
+        }
+
+
+        if (
+            type !== "Movie" &&
+            totalEpisodes > 0 &&
+            watchedEpisodes > totalEpisodes
+        ) {
+
+            alert(
+                "Watched episodes cannot exceed total episodes."
+            );
+
+            return;
+
+        }
+
+
+        const status =
+            document.getElementById("status").value;
+
+
+        const priority =
+            parseInt(
+                document.getElementById("priority").value
+            );
+
+
+        const lastWatched =
+            document.getElementById("lastWatched").value;
+
+
+        const notes =
+            document.getElementById("notes").value.trim();
+
+
+        const editId =
+            document.getElementById("editId").value;
+
+
+        if (editId) {
+
+            const item =
+                watchlist.find(
+                    x => x.id == editId
+                );
+
+
+            if (item) {
+
+                item.title = title;
+                item.type = type;
+                item.language = language;
+                item.genre = genre;
+                item.totalEpisodes = totalEpisodes;
+                item.watchedEpisodes = watchedEpisodes;
+                item.status = status;
+                item.priority = priority;
+                item.lastWatched = lastWatched;
+                item.notes = notes;
+
+                /*
+                   Rating intentionally NOT changed here.
+                   It belongs to the watchlist card.
+                */
+
+                addHistory(
+                    `Updated "${title}"`
+                );
+
+            }
+
+        } else {
+
+            watchlist.push({
+
+                id: Date.now(),
+
+                title,
+                type,
+                language,
+                genre,
+
+                totalEpisodes,
+                watchedEpisodes,
+
+                status,
+                priority,
+
+                /*
+                   Default rating.
+                   User can change it from Watchlist.
+                */
+                rating: 3,
+
+                lastWatched,
+                notes,
+
+                addedDate:
+                    new Date().toISOString()
+
+            });
+
+
+            addHistory(
+                `Added "${title}" to ${type}`
+            );
+
+        }
+
+
+        saveUserData();
+
+        resetForm();
+
+        renderAll();
+
+    }
+);
+
+
+/* =====================================================
+   RESET FORM
+   ===================================================== */
+
+function resetForm() {
+
+    document
+    .getElementById("watchForm")
+    .reset();
+
+    document
+    .getElementById("editId")
+    .value = "";
+
+    document
+    .getElementById("watchedEpisodes")
+    .value = "0";
+
+}
+
+
+/* =====================================================
+   CATEGORY
+   ===================================================== */
+
+function selectCategory(
+    category,
+    element
+) {
+
+    selectedCategory = category;
+
+    document
+    .querySelectorAll(".category")
+    .forEach(
+        c =>
+            c.classList.remove("active")
+    );
+
+    element.classList.add("active");
+
+    renderWatchlist();
+
+}
+
+
+/* =====================================================
+   SEARCH
+   ===================================================== */
+
+const searchInput =
+    document.getElementById(
+        "watchlistSearch"
+    );
+
+
+searchInput.addEventListener(
+    "input",
+    function() {
+
+        performSearch();
+
+    }
+);
+
+
+searchInput.addEventListener(
+    "keydown",
+    function(e) {
+
+        if (e.key === "Enter") {
+
+            e.preventDefault();
+
+            performSearch(true);
+
+        }
+
+    }
+);
+
+
+function performSearch(
+    scrollToResult = false
+) {
+
+    const query =
+        searchInput.value
+        .trim()
+        .toLowerCase();
+
+
+    const message =
+        document.getElementById(
+            "searchMessage"
+        );
+
+
+    if (!query) {
+
+        message.style.display = "none";
+
+        renderWatchlist();
+
+        return;
+
+    }
+
+
+    const matches =
+        watchlist.filter(
+            item =>
+                item.title
+                .toLowerCase()
+                .includes(query)
+        );
+
+
+    if (!matches.length) {
+
+        message.style.display = "block";
+
+        message.textContent =
+            `No watchlist item found for "${searchInput.value}".`;
+
+        renderWatchlist();
+
+        return;
+
+    }
+
+
+    const exactMatch =
+        matches.find(
+            item =>
+                item.title
+                .toLowerCase() === query
+        );
+
+
+    const result =
+        exactMatch || matches[0];
+
+
+    message.style.display = "block";
+
+
+    message.textContent =
+        matches.length === 1
+        ?
+        `⚡ Found "${result.title}"`
+        :
+        `✨ ${matches.length} matches found. Showing "${result.title}".`;
+
+
+    renderSearchResult(result.id);
+
+
+    if (scrollToResult) {
+
+        setTimeout(
+            () =>
+                scrollToCard(result.id),
+            100
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   SEARCH RESULT
+   ===================================================== */
+
+function renderSearchResult(id) {
+
+    const container =
+        document.getElementById(
+            "watchlist"
+        );
+
+
+    const item =
+        watchlist.find(
+            x => x.id === id
+        );
+
+
+    if (!item) {
+
+        renderWatchlist();
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        createCard(item, true);
+
+}
+
+
+/* =====================================================
+   SCROLL TO CARD
+   ===================================================== */
+
+function scrollToCard(id) {
+
+    const card =
+        document.getElementById(
+            `card-${id}`
+        );
+
+
+    if (!card)
+        return;
+
+
+    card.scrollIntoView({
+
+        behavior: "smooth",
+
+        block: "center"
+
+    });
+
+
+    card.classList.add(
+        "search-highlight"
+    );
+
+
+    setTimeout(
+        () => {
+
+            card.classList.remove(
+                "search-highlight"
+            );
+
+        },
+        2500
+    );
+
+}
+
+
+/* =====================================================
+   WATCHLIST
+   ===================================================== */
+
+function renderWatchlist() {
+
+    const container =
+        document.getElementById(
+            "watchlist"
+        );
+
+
+    const query =
+        searchInput
+        ?
+        searchInput.value
+        .trim()
+        .toLowerCase()
+        :
+        "";
+
+
+    let items;
+
+
+    if (query) {
+
+        items =
+            watchlist.filter(
+                item =>
+                    item.title
+                    .toLowerCase()
+                    .includes(query)
+            );
+
+    } else {
+
+        items =
+            watchlist.filter(
+                item =>
+                    selectedCategory === "All"
+                    ||
+                    item.type === selectedCategory
+            );
+
+    }
+
+
+    if (!items.length) {
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                ${
+                    query
+                    ?
+                    "🔎 No matching title found."
+                    :
+                    "⚡ No titles in this category yet."
+                }
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    /*
+       ==================================================
+       PRIORITY SORT
+       HIGHEST PRIORITY → LOWEST PRIORITY
+       5 → 4 → 3 → 2 → 1
+       ==================================================
+    */
+
+    items.sort(
+        (a, b) => {
+
+            const priorityDifference =
+                (Number(b.priority) || 0) -
+                (Number(a.priority) || 0);
+
+
+            if (priorityDifference !== 0) {
+
+                return priorityDifference;
+
+            }
+
+
+            /*
+               If two items have the same priority,
+               newer items appear first.
+            */
+
+            return (
+                new Date(b.addedDate || 0) -
+                new Date(a.addedDate || 0)
+            );
+
+        }
+    );
+
+
+    container.innerHTML =
+        items
+        .map(
+            item =>
+                createCard(item)
+        )
+        .join("");
+
+}
+
+
+/* =====================================================
+   CREATE CARD
+   ===================================================== */
+
+function createCard(
+    item,
+    highlight = false
+) {
+
+    const emoji =
+        getEmojiRating(
+            item.rating
+        );
+
+
+    let progress = 0;
+
+
+    if (
+        item.type !== "Movie" &&
+        item.totalEpisodes > 0
+    ) {
+
+        progress =
+            Math.round(
+                (
+                    item.watchedEpisodes /
+                    item.totalEpisodes
+                ) * 100
+            );
+
+    }
+
+
+    let episodeSection = "";
+
+
+    if (item.type !== "Movie") {
+
+        episodeSection = `
+
+            <div class="progress-container">
+
+                <div class="progress-text">
+
+                    🎬 Episodes:
+                    ${item.watchedEpisodes}
+                    /
+                    ${item.totalEpisodes || "?"}
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div
+                        class="progress"
+                        style="width:${progress}%"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="episode-manual">
+
+                <label>
+                    📌 Enter episodes watched
+                </label>
+
+                <div class="episode-input-row">
+
+                    <input
+                        class="episode-input"
+                        id="episode-input-${item.id}"
+                        type="number"
+                        min="0"
+                        max="${
+                            item.totalEpisodes ||
+                            9999
+                        }"
+                        value="${
+                            item.watchedEpisodes || 0
+                        }"
+                        placeholder="Enter episode count"
+                    >
+
+                    <button
+                        class="save-episode-btn"
+                        onclick="saveManualEpisode(${item.id})"
+                    >
+                        Save
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    return `
+
+        <div
+            class="movie-card ${
+                highlight
+                ? "search-highlight"
+                : ""
+            }"
+            id="card-${item.id}"
+        >
+
+            <div class="card-top">
+
+                <div class="movie-title">
+
+                    ${escapeHTML(item.title)}
+
+                </div>
+
+
+                <div class="meta">
+
+                    🎭
+                    ${escapeHTML(item.type)}
+
+                    <br>
+
+                    🌐
+                    ${escapeHTML(item.language)}
+
+                    <br>
+
+                    🎞️
+                    ${escapeHTML(item.genre)}
+
+                </div>
+
+
+                <div class="badges">
+
+                    <span class="badge status">
+
+                        ⚡
+                        ${escapeHTML(item.status)}
+
+                    </span>
+
+
+                    <span class="badge priority">
+
+                        ⭐ Priority
+                        ${item.priority}/5
+
+                    </span>
+
+                </div>
+
+
+                ${episodeSection}
+
+
+                <!-- =====================================
+                     RATING
+                     NOW INSIDE WATCHLIST ITEM
+                     ===================================== -->
+
+                <div class="rating-box">
+
+                    <div class="rating-title">
+                        ⭐ Your Rating
+                    </div>
+
+                    <div class="rating-row">
+
+                        <select
+                            class="rating-select"
+                            id="rating-${item.id}"
+                            onchange="updateRatingPreview(${item.id})"
+                        >
+
+                            <option value="1"
+                                ${item.rating == 1 ? "selected" : ""}>
+                                😡 1
+                            </option>
+
+                            <option value="2"
+                                ${item.rating == 2 ? "selected" : ""}>
+                                😕 2
+                            </option>
+
+                            <option value="3"
+                                ${item.rating == 3 ? "selected" : ""}>
+                                😐 3
+                            </option>
+
+                            <option value="4"
+                                ${item.rating == 4 ? "selected" : ""}>
+                                😊 4
+                            </option>
+
+                            <option value="5"
+                                ${item.rating == 5 ? "selected" : ""}>
+                                🤩 5
+                            </option>
+
+                            <option value="6"
+                                ${item.rating == 6 ? "selected" : ""}>
+                                😍 6
+                            </option>
+
+                            <option value="7"
+                                ${item.rating == 7 ? "selected" : ""}>
+                                🥰 7
+                            </option>
+
+                            <option value="8"
+                                ${item.rating == 8 ? "selected" : ""}>
+                                🔥 8
+                            </option>
+
+                            <option value="9"
+                                ${item.rating == 9 ? "selected" : ""}>
+                                💖 9
+                            </option>
+
+                            <option value="10"
+                                ${item.rating == 10 ? "selected" : ""}>
+                                👑 10
+                            </option>
+
+                        </select>
+
+
+                        <div
+                            class="rating-display"
+                            id="rating-display-${item.id}"
+                        >
+                            ${emoji}
+                        </div>
+
+
+                        <button
+                            class="save-rating-btn"
+                            onclick="saveRating(${item.id})"
+                        >
+                            Save
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                ${
+                    item.notes
+                    ?
+                    `
+                    <p style="
+                        color:#71899d;
+                        font-size:12px;
+                        margin-top:10px;
+                    ">
+
+                        📝
+                        ${escapeHTML(item.notes)}
+
+                    </p>
+                    `
+                    :
+                    ""
+                }
+
+            </div>
+
+
+            <div class="card-actions">
+
+                <button
+                    class="edit-btn"
+                    onclick="editItem(${item.id})"
+                >
+                    ✏ Edit
+                </button>
+
+
+                <button
+                    class="delete-btn"
+                    onclick="deleteItem(${item.id})"
+                >
+                    🗑 Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   RATING PREVIEW
+   ===================================================== */
+
+function updateRatingPreview(id) {
+
+    const select =
+        document.getElementById(
+            `rating-${id}`
+        );
+
+
+    const display =
+        document.getElementById(
+            `rating-display-${id}`
+        );
+
+
+    if (!select || !display)
+        return;
+
+
+    display.textContent =
+        getEmojiRating(
+            Number(select.value)
+        );
+
+}
+
+
+/* =====================================================
+   SAVE RATING
+   ===================================================== */
+
+function saveRating(id) {
+
+    const item =
+        watchlist.find(
+            x => x.id === id
+        );
+
+
+    if (!item)
+        return;
+
+
+    const select =
+        document.getElementById(
+            `rating-${id}`
+        );
+
+
+    if (!select)
+        return;
+
+
+    const newRating =
+        Number(select.value);
+
+
+    item.rating =
+        newRating;
+
+
+    addHistory(
+        `Rated "${item.title}" ${newRating}/10`
+    );
+
+
+    saveUserData();
+
+    renderAll();
+
+}
+
+
+/* =====================================================
+   MANUAL EPISODE SAVE
+   ===================================================== */
+
+function saveManualEpisode(id) {
+
+    const item =
+        watchlist.find(
+            x => x.id === id
+        );
+
+
+    if (!item)
+        return;
+
+
+    const input =
+        document.getElementById(
+            `episode-input-${id}`
+        );
+
+
+    if (!input)
+        return;
+
+
+    let episodes =
+        parseInt(input.value);
+
+
+    if (isNaN(episodes))
+        episodes = 0;
+
+
+    if (episodes < 0)
+        episodes = 0;
+
+
+    if (
+        item.totalEpisodes > 0 &&
+        episodes > item.totalEpisodes
+    ) {
+
+        alert(
+            "Episodes watched cannot exceed total episodes."
+        );
+
+        return;
+
+    }
+
+
+    item.watchedEpisodes =
+        episodes;
+
+
+    item.lastWatched =
+        today();
+
+
+    if (
+        item.totalEpisodes > 0 &&
+        episodes >= item.totalEpisodes
+    ) {
+
+        item.status =
+            "Completed";
+
+    } else if (episodes > 0) {
+
+        item.status =
+            "Watching";
+
+    }
+
+
+    addHistory(
+        `Updated "${item.title}" to episode ${episodes}`
+    );
+
+
+    saveUserData();
+
+    renderAll();
+
+}
+
+
+/* =====================================================
+   EDIT
+   ===================================================== */
+
+function editItem(id) {
+
+    const item =
+        watchlist.find(
+            x => x.id === id
+        );
+
+
+    if (!item)
+        return;
+
+
+    document.getElementById(
+        "editId"
+    ).value = item.id;
+
+
+    document.getElementById(
+        "title"
+    ).value = item.title;
+
+
+    document.getElementById(
+        "type"
+    ).value = item.type;
+
+
+    document.getElementById(
+        "language"
+    ).value = item.language;
+
+
+    document.getElementById(
+        "genre"
+    ).value = item.genre;
+
+
+    document.getElementById(
+        "totalEpisodes"
+    ).value =
+        item.totalEpisodes || "";
+
+
+    document.getElementById(
+        "watchedEpisodes"
+    ).value =
+        item.watchedEpisodes || 0;
+
+
+    document.getElementById(
+        "status"
+    ).value = item.status;
+
+
+    document.getElementById(
+        "priority"
+    ).value =
+        item.priority;
+
+
+    document.getElementById(
+        "lastWatched"
+    ).value =
+        item.lastWatched || "";
+
+
+    document.getElementById(
+        "notes"
+    ).value =
+        item.notes || "";
+
+
+    window.scrollTo({
+
+        top: 350,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+/* =====================================================
+   DELETE
+   ===================================================== */
+
+function deleteItem(id) {
+
+    const item =
+        watchlist.find(
+            x => x.id === id
+        );
+
+
+    if (!item)
+        return;
+
+
+    if (
+        !confirm(
+            `Delete "${item.title}" from BINGEBOX?`
+        )
+    )
+        return;
+
+
+    watchlist =
+        watchlist.filter(
+            x => x.id !== id
+        );
+
+
+    addHistory(
+        `Removed "${item.title}" from watchlist`
+    );
+
+
+    saveUserData();
+
+    renderAll();
+
+}
+
+
+/* =====================================================
+   HISTORY
+   ===================================================== */
+
+function addHistory(text) {
+
+    history.unshift({
+
+        text,
+
+        date:
+            new Date()
+            .toLocaleString()
+
+    });
+
+
+    history =
+        history.slice(0, 100);
+
+}
+
+
+function renderHistory() {
+
+    const container =
+        document.getElementById(
+            "history"
+        );
+
+
+    if (!history.length) {
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                ⚡ Your watch history
+                will appear here.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+
+        history
+        .map(
+            h => `
+
+                <div class="history-item">
+
+                    <strong>
+
+                        ✦
+                        ${escapeHTML(h.text)}
+
+                    </strong>
+
+                    <br>
+
+                    🕒
+                    ${escapeHTML(h.date)}
+
+                </div>
+
+            `
+        )
+        .join("");
+
+}
+
+
+/* =====================================================
+   STATS
+   ===================================================== */
+
+function updateStats() {
+
+    document.getElementById(
+        "totalTitles"
+    ).textContent =
+        watchlist.length;
+
+
+    document.getElementById(
+        "watchingCount"
+    ).textContent =
+
+        watchlist.filter(
+            item =>
+                item.status === "Watching"
+                ||
+                item.status === "Rewatching"
+        ).length;
+
+
+    document.getElementById(
+        "completedCount"
+    ).textContent =
+
+        watchlist.filter(
+            item =>
+                item.status === "Completed"
+        ).length;
+
+
+    const episodes =
+        watchlist.reduce(
+
+            (total, item) =>
+
+                total +
+                (item.watchedEpisodes || 0),
+
+            0
+
+        );
+
+
+    document.getElementById(
+        "episodesWatched"
+    ).textContent =
+        episodes;
+
+
+    document.getElementById(
+        "watchStreak"
+    ).textContent =
+        calculateStreak() + " days";
+
+}
+
+
+/* =====================================================
+   STREAK
+   ===================================================== */
+
+function calculateStreak() {
+
+    const dates =
+
+        [
+            ...new Set(
+
+                history
+                .map(
+                    h =>
+                        extractDate(h.date)
+                )
+                .filter(Boolean)
+
+            )
+        ];
+
+
+    if (!dates.length)
+        return 0;
+
+
+    dates.sort(
+
+        (a,b) =>
+            new Date(b) -
+            new Date(a)
+
+    );
+
+
+    let current =
+        new Date();
+
+
+    current.setHours(
+        0,
+        0,
+        0,
+        0
+    );
+
+
+    const todayString =
+        formatDate(current);
+
+
+    const yesterday =
+        new Date(current);
+
+
+    yesterday.setDate(
+        yesterday.getDate() - 1
+    );
+
+
+    const yesterdayString =
+        formatDate(yesterday);
+
+
+    if (
+        !dates.includes(todayString)
+    ) {
+
+        if (
+            !dates.includes(yesterdayString)
+        )
+            return 0;
+
+
+        current =
+            yesterday;
+
+    }
+
+
+    let streak = 0;
+
+
+    while (
+        dates.includes(
+            formatDate(current)
+        )
+    ) {
+
+        streak++;
+
+
+        current.setDate(
+            current.getDate() - 1
+        );
+
+    }
+
+
+    return streak;
+
+}
+
+
+function extractDate(dateString) {
+
+    const date =
+        new Date(dateString);
+
+
+    if (isNaN(date))
+        return null;
+
+
+    return formatDate(date);
+
+}
+
+
+function formatDate(date) {
+
+    const y =
+        date.getFullYear();
+
+
+    const m =
+        String(
+            date.getMonth() + 1
+        ).padStart(2, "0");
+
+
+    const d =
+        String(
+            date.getDate()
+        ).padStart(2, "0");
+
+
+    return `${y}-${m}-${d}`;
+
+}
+
+
+/* =====================================================
+   REMINDER
+   ===================================================== */
+
+function showReminder() {
+
+    const watching =
+        watchlist.filter(
+
+            item =>
+                item.status === "Watching"
+                ||
+                item.status === "Rewatching"
+
+        );
+
+
+    const box =
+        document.getElementById(
+            "reminderBox"
+        );
+
+
+    if (!watching.length) {
+
+        box.style.display =
+            "none";
+
+        return;
+
+    }
+
+
+    const message =
+        reminderMessages[
+            Math.floor(
+                Math.random() *
+                reminderMessages.length
+            )
+        ];
+
+
+    document.getElementById(
+        "reminderText"
+    ).textContent =
+        message;
+
+
+    box.style.display =
+        "block";
+
+}
+
+
+/* =====================================================
+   EMOJI RATING
+   ===================================================== */
+
+function getEmojiRating(rating) {
+
+    const emojis = {
+
+        1: "😡",
+        2: "😕",
+        3: "😐",
+        4: "😊",
+        5: "🤩",
+        6: "😍",
+        7: "🥰",
+        8: "🔥",
+        9: "💖",
+        10: "👑"
+
+    };
+
+
+    return (
+        emojis[rating] ||
+        "😐"
+    );
+
+}
+
+
+/* =====================================================
+   DATE
+   ===================================================== */
+
+function today() {
+
+    return formatDate(
+        new Date()
+    );
+
+}
+
+
+/* =====================================================
+   ESCAPE HTML
+   ===================================================== */
+
+function escapeHTML(value) {
+
+    return String(
+        value ?? ""
+    )
+
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+
+}
+
+
+/* =====================================================
+   RENDER ALL
+   ===================================================== */
+
+function renderAll() {
+
+    updateStats();
+
+    renderWatchlist();
+
+    renderHistory();
+
+    showReminder();
+
+}
+
+
+/* =====================================================
+   AUTO LOGIN
+   ===================================================== */
+
+window.addEventListener(
+    "load",
+    function() {
+
+        const loggedIn =
+            localStorage.getItem(
+                "bingeboxLoggedIn"
+            );
+
+
+        const account =
+            JSON.parse(
+                localStorage.getItem(
+                    "bingeboxAccount"
+                )
+            );
+
+
+        if (
+            loggedIn === "true" &&
+            account
+        ) {
+
+            username =
+                account.username;
+
+            loadUserData();
+
+            showApp();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
